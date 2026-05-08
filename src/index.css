@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-primary: #003ec7;
+  --color-primary-container: #0052ff;
+  --color-surface: #f8f9ff;
+  --color-on-surface: #0b1c30;
+  --color-outline: #737688;
+  --color-outline-variant: #c3c5d9;
+}
+
+@layer base {
+  body {
+    @apply bg-[#f8f9ff] text-on-surface font-sans antialiased selection:bg-primary-container/30;
+    background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/70 backdrop-blur-md border border-slate-300;
+  box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.5);
+}
+
+.technical-line {
+  @apply bg-slate-200/50;
+}
+
+.active-glow {
+  box-shadow: 0 0 20px rgba(0, 122, 255, 0.4);
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
